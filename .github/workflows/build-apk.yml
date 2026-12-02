@@ -1,0 +1,23 @@
+
+name: Build Meteor Rush APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: kivy/buildozer:latest
+
+    steps:
+      - name: Get game code
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        run: yes | buildozer android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Meteor-Rush-APK
+          path: bin/*.apk
